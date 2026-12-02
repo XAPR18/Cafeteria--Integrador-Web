@@ -29,7 +29,7 @@ import { NotaVenta } from '../pedidos/nota-venta';
         <div class="tarjeta kpi"><div class="kpi__icono" style="background: var(--info-bg); color: var(--info)"><i class="fa-solid fa-receipt"></i></div>
           <div><strong class="num">{{ r()?.pedidosHoy ?? '—' }}</strong><span>Notas de venta hoy</span></div></div>
         <div class="tarjeta kpi"><div class="kpi__icono" style="background: var(--ok-bg); color: var(--ok)"><i class="fa-solid fa-calendar-week"></i></div>
-          <div><strong class="num">{{ r() ? soles(r()!.totalSemana) : '—' }}</strong><span>Últimos 7 días ({{ r()?.pedidosSemana ?? 0 }} pedidos)</span></div></div>
+          <div><strong class="num">{{ r() ? soles(r()!.totalSemana) : '—' }}</strong><span>Últimos 7 días · {{ r()?.pedidosSemana ?? 0 }} notas</span></div></div>
         <div class="tarjeta kpi"><div class="kpi__icono" style="background: var(--neutro-bg); color: var(--neutro)"><i class="fa-solid fa-scale-balanced"></i></div>
           <div><strong class="num">{{ r() ? soles(r()!.ticketPromedio) : '—' }}</strong><span>Ticket promedio</span></div></div>
         <div class="tarjeta kpi"><div class="kpi__icono" style="background: var(--aviso-bg); color: var(--aviso)"><i class="fa-solid fa-chair"></i></div>
@@ -115,8 +115,9 @@ import { NotaVenta } from '../pedidos/nota-venta';
     @if (nota(); as n) { <app-nota-venta [pedido]="n" (cerrar)="nota.set(null)" /> }
   `,
   styles: `
-    .kpis { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); }
-    .kpi strong { font-size: 1.3rem; white-space: nowrap; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+    .kpi strong { font-size: 1.2rem; white-space: nowrap; }
+    .kpi { padding: 1rem; gap: .75rem; } .kpi__icono { width: 38px; height: 38px; }
     .tabla td, .tabla th { white-space: nowrap; }
     .rejilla { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; }
     @media (max-width: 1050px) { .rejilla { grid-template-columns: 1fr; } }
@@ -134,6 +135,7 @@ import { NotaVenta } from '../pedidos/nota-venta';
     .punta b { display: block; color: var(--oro); text-transform: capitalize; }
     .barra:hover .punta { display: block; }
     .hbarras { padding: .75rem 1.25rem 1.1rem; display: grid; gap: .85rem; }
+    .hbarras__fila b { white-space: nowrap; }
     .hbarras__fila { display: flex; justify-content: space-between; gap: .75rem; font-size: .9rem; }
     .hbarras__pista { height: 10px; margin: .3rem 0 .2rem; background: var(--crema-2); border-radius: 4px; overflow: hidden; }
     .hbarras__pista div { height: 100%; background: var(--oro); border-radius: 0 4px 4px 0; transition: width .4s; }
