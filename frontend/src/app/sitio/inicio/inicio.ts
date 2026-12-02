@@ -10,13 +10,14 @@ import { TarjetaProductoComponent } from '../../compartido/tarjeta-producto';
 
 /** Clips de Mixkit (licencia gratuita "Mixkit Stock Video Free License"). */
 export const VIDEOS = {
-  local: 'https://assets.mixkit.co/videos/223/223-720.mp4',
-  espresso: 'https://assets.mixkit.co/videos/3578/3578-720.mp4',
-  vapor: 'https://assets.mixkit.co/videos/808/808-720.mp4',
-  latte: 'https://assets.mixkit.co/videos/810/810-720.mp4',
+  local: '/Video/local.mp4',
+  espresso: '/Video/espresso.mp4',
+  vapor: '/Video/vapor.mp4',
+  latte: '/Video/latte.mp4',
 };
 
-const FOTO = (id: string, w = 1800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+/** Fotos servidas desde public/Image/inicio (antes venían de Unsplash y algunas redes las bloqueaban). */
+const FOTO = (id: string, _w?: number) => `/Image/inicio/${id}.jpg`;
 
 @Component({
   selector: 'app-inicio',

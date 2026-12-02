@@ -2,8 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
-  Agenda, CuentaNueva, EstadoMesa, EstadoReserva, Mesa, MesaLibre, MesaSolicitud, Perfil, Producto,
-  ProductoSolicitud, Reserva, ReservaSolicitud, Seccion, SeccionSolicitud, ZonaMesa,
+  Agenda, CuentaNueva, EstadoMesa, EstadoReserva, Mesa, MesaLibre, MesaSolicitud, MetodoPago, Pedido, Perfil, Producto,
+  ProductoSolicitud, Reserva, ReservaSolicitud, ResumenVentas, Seccion, SeccionSolicitud, ZonaMesa,
 } from './modelos';
 
 /** Único punto de acceso a la API REST. Las rutas son relativas: mismo origen en producción y proxy en desarrollo. */
@@ -30,6 +30,20 @@ export class ApiService {
       this.http.get<Reserva[]>('/api/reservas', { params: this.params({ desde, hasta }) }),
     cambiarEstado: (id: number, estado: EstadoReserva) =>
       this.http.patch<Reserva>(`/api/reservas/${id}/estado`, { estado }),
+  };
+
+  // ---------------------------------------------------------- pedidos y ventas
+  readonly pedidos = {
+    abiertos: () => this.http.get<Pedido[]>('/api/pedidos/abiertos'),
+    delDia: (fecha?: string) => this.http.get<Pedido[]>('/api/pedidos', { params: this.params({ fecha }) }),
+    abrir: (mesaId: number) => this.http.post<Pedido>('/api/pedidos', { mesaId }),
+    fijarCantidad: (id: number, productoId: number, cantidad: number) =>
+      this.http.put<Pedido>(`/api/pedidos/${id}/items`, { productoId, cantidad }),
+    cobrar: (id: number, metodoPago: MetodoPago) => this.http.post<Pedido>(`/api/pedidos/${id}/cobrar`, { metodoPago }),
+    anular: (id: number) => this.http.post<Pedido>(`/api/pedidos/${id}/anular`, {}),
+  };
+  readonly ventas = {
+    resumen: () => this.http.get<ResumenVentas>('/api/ventas/resumen'),
   };
 
   // ---------------------------------------------------------- administración

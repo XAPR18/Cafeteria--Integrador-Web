@@ -15,6 +15,8 @@ export const routes: Routes = [
     data: { modo: 'admin' },
     children: [
       { path: '', title: 'Resumen — Panel Café Catorce', loadComponent: () => import('./panel/resumen/resumen').then(m => m.ResumenPagina) },
+      { path: 'ventas', title: 'Ventas — Panel Café Catorce', loadComponent: () => import('./panel/ventas/ventas').then(m => m.VentasPagina) },
+      { path: 'pedidos', title: 'Registrar pedido — Panel Café Catorce', loadComponent: () => import('./panel/pedidos/pedidos').then(m => m.PedidosPagina) },
       { path: 'reservas', title: 'Reservas — Panel Café Catorce', loadComponent: () => import('./panel/reservas/reservas').then(m => m.ReservasPagina) },
       { path: 'mesas', title: 'Mesas — Panel Café Catorce', loadComponent: () => import('./panel/mesas/mesas').then(m => m.MesasPagina) },
       { path: 'productos', title: 'Productos — Panel Café Catorce', loadComponent: () => import('./panel/productos/productos').then(m => m.ProductosPagina) },
@@ -29,6 +31,7 @@ export const routes: Routes = [
     data: { modo: 'empleado' },
     children: [
       { path: '', title: 'Reservas de hoy — Café Catorce', loadComponent: () => import('./panel/reservas/reservas').then(m => m.ReservasPagina) },
+      { path: 'pedidos', title: 'Registrar pedido — Café Catorce', loadComponent: () => import('./panel/pedidos/pedidos').then(m => m.PedidosPagina) },
       { path: 'sala', title: 'Sala — Café Catorce', loadComponent: () => import('./panel/mesas/mesas').then(m => m.MesasPagina) },
     ],
   },

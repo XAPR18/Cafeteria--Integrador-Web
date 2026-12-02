@@ -163,6 +163,8 @@ export class PanelLayout {
   protected readonly enlaces = computed<Enlace[]>(() => this.modo() === 'admin'
     ? [
         { ruta: '/admin', texto: 'Resumen', icono: 'fa-chart-pie', exacto: true },
+        { ruta: '/admin/ventas', texto: 'Ventas', icono: 'fa-chart-line' },
+        { ruta: '/admin/pedidos', texto: 'Registrar pedido', icono: 'fa-cash-register' },
         { ruta: '/admin/reservas', texto: 'Reservas', icono: 'fa-calendar-check', reservas: true },
         { ruta: '/admin/mesas', texto: 'Mesas y sala', icono: 'fa-chair' },
         { ruta: '/admin/productos', texto: 'Productos', icono: 'fa-mug-hot' },
@@ -170,6 +172,7 @@ export class PanelLayout {
         { ruta: '/admin/cuentas', texto: 'Cuentas y permisos', icono: 'fa-user-shield' },
       ]
     : [
+        { ruta: '/empleado/pedidos', texto: 'Registrar pedido', icono: 'fa-cash-register' },
         { ruta: '/empleado', texto: 'Reservas', icono: 'fa-calendar-check', exacto: true, reservas: true },
         { ruta: '/empleado/sala', texto: 'Sala', icono: 'fa-chair' },
       ]);

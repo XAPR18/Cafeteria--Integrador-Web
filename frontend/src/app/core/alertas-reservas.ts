@@ -15,8 +15,7 @@ function guardar(clave: string, si: boolean) {
 }
 
 /**
- * Escucha en tiempo real (Server-Sent Events) las reservas nuevas o canceladas por clientes
- * y avisa al personal con una campanita de sala de espera, una voz y una tarjeta en pantalla.
+ * Escucha
  */
 @Injectable({ providedIn: 'root' })
 export class AlertasReservasService {
@@ -128,8 +127,7 @@ export class AlertasReservasService {
   }
 
   /**
-   * Campanita tipo sala de espera ("ding-dong-ding"), sintetizada: notas con armónicos y caída
-   * como una campana de metal. Para cancelaciones, un solo tono suave y grave.
+   * Campanita tipo sala de espera
    */
   private campana(tipo: TipoAlerta) {
     if (!this.sonido() || !this.audio || this.audio.state !== 'running') return;
@@ -168,7 +166,6 @@ export class AlertasReservasService {
     speechSynthesis.speak(frase);
   }
 
-  /** Si la pestaña está en segundo plano, además muestra una notificación del sistema (si se dio permiso). */
   private notificarEscritorio(a: Alerta) {
     if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
     const r = a.reserva;

@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { Producto } from '../core/modelos';
 import { SOLES } from '../core/textos';
 
-const IMAGEN_RESPALDO = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=70';
+const IMAGEN_RESPALDO = '/Image/inicio/photo-1509042239860-f550ce710b93.jpg';
 
 /** Tarjeta de un producto de la carta pública. */
 @Component({

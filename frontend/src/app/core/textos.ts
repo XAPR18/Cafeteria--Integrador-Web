@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { EstadoMesa, EstadoReserva, RespuestaError, Rol, TipoMesa, ZonaMesa } from './modelos';
+import { EstadoMesa, EstadoReserva, MetodoPago, RespuestaError, Rol, TipoMesa, ZonaMesa } from './modelos';
 
 /** Etiquetas legibles y clases visuales para los valores de la API. */
 
@@ -19,6 +19,12 @@ export const ESTADOS_RESERVA: Record<EstadoReserva, { texto: string; clase: stri
   COMPLETADA: { texto: 'Completada', clase: 'insignia--info', icono: 'fa-mug-hot' },
   CANCELADA: { texto: 'Cancelada', clase: 'insignia--neutro', icono: 'fa-ban' },
   NO_ASISTIO: { texto: 'No asistió', clase: 'insignia--error', icono: 'fa-user-xmark' },
+};
+
+export const METODOS_PAGO: Record<MetodoPago, { texto: string; icono: string }> = {
+  EFECTIVO: { texto: 'Efectivo', icono: 'fa-money-bill-wave' },
+  TARJETA: { texto: 'Tarjeta', icono: 'fa-credit-card' },
+  YAPE_PLIN: { texto: 'Yape / Plin', icono: 'fa-mobile-screen-button' },
 };
 
 export const SOLES = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });

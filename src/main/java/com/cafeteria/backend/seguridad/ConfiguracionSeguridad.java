@@ -108,6 +108,8 @@ public class ConfiguracionSeguridad {
                 .requestMatchers(HttpMethod.PATCH, "/api/reservas/*/estado").hasAnyRole(Rol.ADMIN.name(), Rol.EMPLEADO.name())
                 .requestMatchers(HttpMethod.GET, "/api/mesas/**").hasAnyRole(Rol.ADMIN.name(), Rol.EMPLEADO.name())
                 .requestMatchers(HttpMethod.PATCH, "/api/mesas/*/estado").hasAnyRole(Rol.ADMIN.name(), Rol.EMPLEADO.name())
+                // Pedidos: el personal los registra y cobra; las estadisticas de ventas son solo del administrador.
+                .requestMatchers("/api/pedidos", "/api/pedidos/**").hasAnyRole(Rol.ADMIN.name(), Rol.EMPLEADO.name())
                 .requestMatchers("/api/**").hasRole(Rol.ADMIN.name())
                 .anyRequest().permitAll()); // paginas HTML, CSS, JS, imagenes y Swagger
 

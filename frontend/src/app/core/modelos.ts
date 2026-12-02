@@ -130,3 +130,44 @@ export interface RespuestaError {
   mensaje: string;
   detalles?: string[];
 }
+
+// ---------------------------------------------------------------- pedidos y ventas
+export type EstadoPedido = 'ABIERTO' | 'PAGADO' | 'ANULADO';
+export type MetodoPago = 'EFECTIVO' | 'TARJETA' | 'YAPE_PLIN';
+
+export interface PedidoItem {
+  productoId: number;
+  nombre: string;
+  precioUnitario: number;
+  cantidad: number;
+  subtotal: number;
+}
+
+export interface Pedido {
+  id: number;
+  numero: string | null;
+  mesaId: number;
+  mesaNumero: number;
+  estado: EstadoPedido;
+  total: number;
+  metodoPago: MetodoPago | null;
+  atendidoPor: string;
+  abiertoEn: string;
+  cerradoEn: string | null;
+  unidades: number;
+  items: PedidoItem[];
+}
+
+export interface ResumenVentas {
+  fecha: string;
+  totalHoy: number;
+  pedidosHoy: number;
+  totalSemana: number;
+  pedidosSemana: number;
+  ticketPromedio: number;
+  mesasAtendiendo: number;
+  ultimos7Dias: { fecha: string; total: number; pedidos: number }[];
+  masVendidos: { productoId: number; nombre: string; unidades: number; total: number }[];
+  porSeccion: { seccion: string; unidades: number; total: number }[];
+  ventasHoy: Pedido[];
+}

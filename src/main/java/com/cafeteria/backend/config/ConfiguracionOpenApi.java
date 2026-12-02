@@ -18,9 +18,9 @@ public class ConfiguracionOpenApi {
                 .addSecurityItem(new io.swagger.v3.oas.models.security.SecurityRequirement().addList("csrf"))
                 .info(new Info()
                 .title("API - Cafe Catorce")
-                .description("Sistema web de gestion integral para una cafeteria. "
-                        + "Avance hasta 4.3: CRUD persistente, cuentas, JWT y roles.")
-                .version("v2 - Backend y seguridad")
+                .description("Sistema web de gestion integral para una cafeteria: catalogo, mesas, reservas con QR, "
+                        + "cuentas con verificacion de correo, JWT por roles y avisos en tiempo real para el personal.")
+                .version("v3 - Sistema integrado")
                 .contact(new Contact().name("Equipo Cafe Catorce")));
     }
 }
